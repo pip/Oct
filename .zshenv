@@ -3,7 +3,7 @@ if [ -n "${BASH_VERSION-}" ]; then shopt -s expand_aliases; fi; # nEd aliasez Xp
 alias Al=alias Xp=export UA=unalias Sh=shift Rn=return Wi=while Th=then Li=elif Ls=else; # tAk mor from pR? SH iz SHutdnHalt&& RN iz RebootNow stil;
 wh(){ which "$@"; } # maybe the original wh alias abov was expanding to an old Csh binary nstd of DsIrd Zsh biltin && thN alsO Xpandng pRam2or nah Lswher2?
 wr(){ where "$@"; } # might just be the same as `which` in most or all cases?; 2du:lern if U can combIn multi Xp Vr=VarValue On=SameLine B4=SemiColon ?;
-Xp Vers='0.000001';Xp d8VS='QBHLBinF';Xp Auth='PipS <PipStuart@GMail.Com>';
+Xp Vers='0.000001';Xp d8VS='QC6LCRUD';Xp Auth='PipS <PipStuart@GMail.Com>';
 if     [[       "$SHELL"    == "" ]] || # rEplAced all `which` callz wi POSIX standRd `command -v` wich setz MpT as indic8ion of unavailabiliT;
        [[       "$SHELL" =~ bash  ]]; then       Xp SHELL=$(command -v zsh);Xp HShl="$SHELL";fi; # H Xport mAB shud B HshL 4 prOnunC8ion nstd?;
 if     [[       "$HOSTNAME" == "" ]]; then       Xp HOSTNAME="$(hostname)";fi; #`hostname`retnz fsckd nwlInz\n4CygWinzRxvt... ||smthng els lame  =(
@@ -33,10 +33,10 @@ Xp HOa8='Oct::a8';Xp HOb8='Oct::b8';Xp HOc8='Oct::c8';Xp HOd8='Oct::d8'; # Perl 
 Xp HOU8='Oct::U8';Xp HOf8='Oct::f8';Xp HOk8='Oct::k8';Xp HTHi='Time::HiRes' ;
 # BlO  TMP from HTTPS://StackOverFlow.Com/questions/2435062/what-happened-to-the-tmp-environment-variable (mAB add -d -t 2 mktemp call aftr rEding man pgz?);
 #Xp TMP="${TMP:-$(dirname $(mkt  -u))}/"; # OvrIdDflt /tmp wi ~/.tmp if the latter Xistz, thN Xport othr 3 common ENV varz which mIt B Used 2 design8 TMP;
-if     [[ "$TMP" == "" ]]; then Xp TMP="/tmp/"; fi;
-if     [[ -d "$HOME/.tmp" ]] &&    [[ -w "$HOME/.tmp" ]]; then Xp TMP="$HOME/.tmp/"; fi;
-if     [[ "$TMP" != "" ]]; then if [[ "$TEMP"   == "" ]]; then Xp   TEMP="$TMP"; fi;
-                                if [[ "$TMPDIR" == "" ]]; then Xp TMPDIR="$TMP"; fi; fi;
+if     [[ "$TMP" == "" ]]; then Xp TMP="/tmp"; fi; # should these TMPz have trailing slash already in them, or not?!;
+if     [[ -d "$HOME/.tmp" ]] &&    [[ -w "$HOME/.tmp" ]]; then Xp TMP="$HOME/.tmp"; fi;
+if     [[ "$TMP" != "" ]]; then if [[ "$TEMP"   == "" ]]; then Xp   TEMP="$TMP"   ; fi;
+                                if [[ "$TMPDIR" == "" ]]; then Xp TMPDIR="$TMP"   ; fi; fi;
 Xp   EDITOR="$HEdt";Xp PERL5LIB="$HOME/lib:$HOME/lib/perl5/lib/perl5/x86_64-linux-gnu-thread-multi:$HOME/lib/perl5/lib/perl5";
 Xp    PAGER="$HPgr";Xp PERLDOC="-w width:$COLUMNS"; # had:PAGER=`which less`||PAGER=`which most`||PAGER=`which more`;Xp PAGER; but now tStd `command -v` abov;
 Xp MANPAGER="$HPgr";Xp PMARSHOME='/usr/share/games/pmars/macros'; #fyn,letz get crit! ;) && pmars-sdl needz its macroz; nOt:pm PerlMan;
@@ -60,9 +60,9 @@ Al      pR='pl -MpR'; # P7EM7EM7:duping pL as new pR with all keywords starting 
 Al     pla="   pl  -M$HOa8         -M$HTHi -CS    -E"; #   ... but may need function to include "binmode STDOUT,':utf8'" somehow?; had2mv Alias dF up B4 Xprtz;
 Al     plb="   pl          -M$HOb8 -M$HTHi -CS    -E"; # `m perlrun` described -CS as indic8ing UTF-8 for all 3 of STD(IN|OUT|ERR)
 Al     pld="   pl                  -M$HOd8 -CS    -E"; # mAB shud mk plc 4 c8.pm && plf 4 f8.pm && plk 4 k8.pm etc.?; 2du:figUrout Y `d8 e` iz ~13K > epoc;
-Al     pab="   pl  -M$HOa8 -M$HOb8 -M$HTHi -CS    -E"; # `pab "binmode STDOUT,':utf8';print b256(calQ('15xx63'))"` gets rid of ...
+Al     pab="   pl  -M$HOa8 -M$HOb8 -M$HTHi -CS    -E"; # `pab "binmode STDOUT,':utf8';o8(b256(Q(q(15xx63))))"` gets rid of the warning about ...
 Al     pad="   pl  -M$HOa8         -M$HOd8 -CS    -E" pa='pabd'; # pb was already taken by pingb && pa can be all of a8,b8,d8;
-Al    pabd="   pl  -M$HOa8 -M$HOb8 -M$HOd8 -M$HTHi -MTime::Local -CS    -E  "; #   ... the warning about "Wide character in print at -e line 1."
+Al    pabd="   pl  -M$HOa8 -M$HOb8 -M$HOd8 -M$HTHi -MTime::Local -MJSON -MPath::Tiny -CS    -E  "; #   ... "Wide character in print at -e line 1."
 Al     pea="   pl  -M$HOa8                 -CS   -pE"; # tried to add -Mutf8 to aliases but may need some more specific flag?
 Al     peb="   pl  -M$HOa8 -M$HOb8         -CS   -pE"; # -CSDL is the same as just -C && gets all the STDz && i/o && @ARGV
 Al     ped="   pl  -M$HOa8         -M$HOd8 -CS   -pE" pe='pead'; # mAnly just want 2 Uz pa 4 1lInr cOd && pe 4 pIpngin&&filtrng;
@@ -91,6 +91,32 @@ if [[ "$tr"   != "" ]]; then Xp PATH="$tr"; fi; # not sure if this is proper way
 Al pad8="pa '\$ts=time;sub Od8n{return($HOd8->new(@_));};\$ds=Od8n();o8(qq(\${G}stRt:).\$ds->colr(q(a)).qq(\$G:\$ts:\$^T;\\n));aw8(q(D8));\$tm=time;
   \$dm=Od8n();o8(q(midl:).\$dm->colr(q(a)).qq(\$G:\$tm:\${M}D\${p}8\$Y:aw8dur8\$G;\\n));\$dw=$HOd8::dur8->new(q(8D));\$dw->w8();\$te=time;\$de=Od8n();
   o8(q(Nd8e:).\$de->colr(q(a)).qq(\$W:\$te:).\$dw->colr(q(a)).qq(\$C: w8dur8\$G;\\n));'"; # shud tAk about ~22secs 2 run; cudB betr az shL func&&!nEdblquOtz?;
+Al ymd8='pa "\$dn=shift(@ARGV) // `date +%Y%m%d`;\$dy=substr(\$dn,0,4);\$dm=substr(\$dn,4,2);\$dd=substr(\$dn,6,2);\$dy-=2000;\$dm=~ s/^0//;\$dd=~ s/^0//;
+  O(\$sb64[\$dy],\$sb64[\$dm],\$sb64[\$dd]);"'; # QC6L9YMD:crE8d quik bAsic Utl 2 cnv YYYYMMDD 4m@ in2 just simple 3-character d8-stamp 4 U2b upload_date;
+Al ms2d='pa "\$ms=shift(@ARGV) // 0;\$sf=++\$ms/1000.0;\$si=int(\$sf);\$pz=int((\$sf-\$si)*60);\$sz=\$si%60;\$si/=60;\$mz=\$si%60;\$si/=60;\$hz=\$si;
+  o8(q({),\$sb64[\$hz],\$sb64[\$mz],\$sb64[\$sz],\$sb64[\$pz],q(}));" --'; # nOt:d2ms `ms2d 65535`;65533; 15->0; cnv MilliSeconds to {dur8}; othrwArnd-tripz!;
+Al d2ms='pa "\$dr=shift(@ARGV) // q({0000});\$dr=~ s/[{}]//g;@dz=reverse(split(//,\$dr));push(@di,\$sb10{\$_}) for(@dz);\$sf=shift(@di)/60.0;
+  \$sf+=shift(@di) if(@di);\$sf+=60*shift(@di) if(@di);\$sf+=3600*shift(@di) if(@di);o8(int(\$sf*1000));" --'; # cnv {dur8} to MilliSeconds;
+dj() { pl  -M$HOa8 -MJSON -MPath::Tiny -CS -E 'unless(@ARGV){@ARGV=<"$ENV{TMP}/*-U2b.subs/*.en-orig.json3">;} # dj can tAk optnl RgUmNtz of .json3 fIlz 2 DcOd;
+  if(exists($ENV{HUd8})){$d8=$ENV{HUd8};}else{$d8=`d8`;} # lOad d8 scalar variable with value from NvIronmNt-var HUd8 if it Xistz,or just shell-out 4 now `d8`;
+  for my $fn(@ARGV){@lz=();$jf=$sf=$mf=$fn;$fd=path($jf)->slurp();$sf=~ s/\.json3/.subs/;$fo=$sf;$fo=~ s|.*/||;$hc=qq(# $d8:$fo run thru dj - DecodeJson3;);
+    open($sh,q(>),$sf);binmode $sh,q(:utf8);o9($sh,$hc);o9($hc);$lc=1;$mf=~ s/\.en-orig\.json3$/.info.json/;$md=path($mf)->slurp();$dj=decode_json $md;
+    $hc=q(# ").$dj->{fulltitle}.q(");o9($sh,$hc);o9($hc);$hc=q(#  by: ");$ud=$dj->{upload_date};$dy=substr($ud,0,4);$dm=substr($ud,4,2);$dd=substr($ud,6,2);
+    $dy-=2000;$dm=~ s/^0//;$dd=~ s/^0//; # nEded binmode :utf8 on subs-file-handle sh abov B4 say/o9; hEr hopefully lOading upload_date in2 basic 3-char d8;
+    $hc.=$dj->{channel}.q("  on d8:).$sb64[$dy].$sb64[$dm].$sb64[$dd].q(;);o9($sh,$hc);o8($hc); # done getting header comNtz from meta-d8a json sO get subs;
+    $dj=decode_json $fd; #for(sort(keys(%{$dj}))){o8(q(key:),$_,q(=>),$dj->{$_},q(; ));}  # abov nEded regUlR slurp!NOT slurp_utf8() since decode_j alreDdoez!;
+    for     my $ev(@{$dj->{events}}){ #o9(q(tStartMs=>),$ev->{tStartMs},q(, )); # step-by-step navig8ing the d8a-hierarchy...  # 2du:s/(print|say)/o[89]/ BlOw;
+     $ms=$ev->{tStartMs};$sf=++$ms/1000.0;$si=int($sf);$pz=int(($sf-$si)*60);$sz=$si%60;$si/=60;$mz=$si%60;$si/=60;$hz=$si; # millisecs2dur8ion; |jq .fulltitle
+     $ln="{$sb64[$hz]$sb64[$mz]$sb64[$sz]$sb64[$pz]} "; #for   my $ek(sort(keys(%{$ev}))){o9($ek,  q(=>),$ev->{$ek},q(;));} # for thru EvntKeyz; |jq .channel
+      for   my $sg(@{$ev->{segs}}){   #o9($sg);         #  for my $ss(sort(keys(%{$sg}))){o9($ss,  q(=>),$sg->{$ss},q(;));} # for thru SegmentS; |j.upload_date
+        $ln.=$sg->{utf8};} push(@lz,s4(q(%-53s),$ln)) if($ln !~ /\n/ && length($ln) > 7);} # handle empty first line with just "{dur8} " on it!;
+    for my $ln(0..$#lz){if(($ln+1) % 3){o8($sh,$lz[$ln]);}else{o9($sh,$lz[$ln]);$lc++ if($ln < $#lz);}} # write LineNumber of LineZ 2 SubsfileHandle;
+    close($sh);o9(q( finalLineCount:),++$lc,q(;));}' -- "$@"; } # probably usually want to run `Ys <$U2bIDz>;dj;l $TMP/*-U2b.subs/*.subs;` or similar;
+Al       Y=' yt-dlp --no-cache-dir' Ys='Ysub -o "$TMP/`d8`-U2b.subs/%(id)s.%(ext)s"'; # YouTube-DownLoadProject; Youtube-subtitles download into $TMP;
+Al     Ysub='Y --ignore-config --skip-download --no-playlist --write-auto-subs --write-subs --sub-langs en-orig,en --sub-format json3 --write-info-json';
+Us() { Xp HUd8=`d8`;if [[ $# -ge 2 ]] && [[ $((${#1})) -eq 3 ]] || [[ $((${#1})) -eq 8 ]]; then Xp HUd8="$1";shift; fi; # tAk 3 or 8-char d8 optn 1st 4 HUd8;
+  Ysub -o "$TMP/$HUd8-U2b.subs/%(id)s.%(ext)s" "$@";dj;l $TMP/*-U2b.subs/*.subs; } # erorzBcuz Uzd slurp_utf8() thN decode_json was dbl-DcOding;
+# QC6L81LN:$((${#1})) should get the arithmetic expansion (scalar context, not array size) of the length of the $1 variable 4 tSting 4 HUd8 in Us abov;
 # BlO _mb Bgin bLinKing tXt mOd just set to Bold Magenta, _md Bgin Bold tXt mOd set to Bold Red, _me Ennd all 4m@ing stRtd by mb/md/mr/mh probably;
 #     _so Bgin StandOut tXt mOd Uzez Bold Yellow on Blue, _se Ennd StandOut mOd, _mr Bgin ReveRse-video tXt mOd, _ZN && _ZO 74 subscript && 73 superscript;
 #     _us Strt Underlin tXt mOd Uzez Bold Green Undrlind, _ue Ennd Underlin mOd, _mh Bgin Halfbrite(Dim)tXt mOd, _ZV && _ZW 75 neither sub nor superscript;
@@ -587,10 +613,12 @@ Al                   unr='un -r '; # this shud probably B just curNtly runing kr
 #   pos, print, printf, quotemeta, readlink, readpipe, ref, require, reverse, rmdir, say, sin, split, sqrt, stat, study, uc, ucfirst, unlink, unpack... ;
 # 2du:stor sepR8 list of Perl keywordz && othr comon syntax LMNtz 4 Use hEr && simLR nEdz Lswher,loop thru $@ && skip -flagkeyz && valUz 2 get topic in $DT,
 #   lern wut $/ iz && does 4 how 2 Uz OSC 6n getcursoryx mAB,export $DT mAB as HPDT 8shel "H" PerlDocTopic 2 rElOd if nO pRam givN (lIk v vim && m man du);
-pdoc() { if [[ $# -gt 0 ]]; then DT="$1"; else DT='perldoc'; fi; # DocTopic; 4 longSt tIm I didn't rEalIz th@ `pe` runs cOde on evry lIn pIped thru! woops;
-  pD     -T  $@ | pe "\$pR=$DT;"'$LG=S("La:GbBID");$LP=S("L:PBIO");$F=S("FbI");s/(^|\s+)/$1$R/g if(/^[A-Z]+/);
+pdoc() { if [[ $# -gt 0 ]]; then local of= dt= ; # OptionFlag && DocumentTopic; 4 longSt tIm I didn't rEalIz th@ `pe` runs cOde on evry lIn pIped thru!Whoops;
+    if [[ $# -gt 1 ]] && [[ "$1" =~ ^-+[0-9A-Za-z]+ ]]; then of="$1";dt="$2"; else dt="$1"; fi; else dt='perldoc'; fi;
+  pD     -T "$@" | pe "\$pR=$dt;"'$LG=S("La:GbBDI");$LP=S("L:PBIO");$F=S("FbI");s/(^|\s+)/$1$R/g if(/^[A-Z]+/);
    #s/\b(\w+)(::)/$c$1$T$2/g; # had2B put B4 nXt pR(am) module name 4 Text::Diff::Config that stripped SKpz leaving overlapping long colr code d8a;
-    s/(\s+)/$1$C/g if(s/^(\s{4})($pR\s+)(-)(\s+)/$1$LG$W$2$o$3$z$4/i);s/($pR)([^:])/$LG$1$z$2/gi;s/(\D[^m])(Perl)\b/$1$LP$2$z/gi;
+    s/(\s+)/$1$C/g if(s/^(\s{4})($pR\s+)(-)(\s+)/$1$LG$W$2$o$3$z$4/i);s/(?<!\dm)($pR)([^:])/$LG$1$z$2/gi if(length($pR) > 2);
+    s/(?<!\dm)(Perl)\b/$LP$1$z/gi; # neg8ive-lookbehind syntax;
     s/\b(if|elsif|else|die|new|use|my|our|not|for|while|defined|undef|length|exists|sort|unless)\b/$Y$1$z/g;$Yb=S("Ad:YbB"); # setup Avrg:Yelo on Dark:bLUE;
     s/\b(abs|alarm|chomp|chop|chr|chroot|cos|defined|eval|evalbytes|exp|fc|glob|hex|int|lc|lcfirst|length|log|lstat|mkdir|oct|ord     )\b/$Yb$1$z/gx;
     s/\b(pos|print|printf|quotemeta|readlink|readpipe|ref|require|reverse|rmdir|say|sin|split|sqrt|stat|study|uc|ucfirst|unlink|unpack)\b/$Yb$1$z/g;
@@ -599,19 +627,19 @@ pdoc() { if [[ $# -gt 0 ]]; then DT="$1"; else DT='perldoc'; fi; # DocTopic; 4 l
     $Gb=S("A:Gb");s/(\s+)/$1$Gb/g if(/^    \S/     );s/(\s|\[)(-[A-Z])(\s[-A-Z0-9_]+)?(\])?(\s|$)/$c$1$B$2$Gb$3$c$4$t$5/gi;
     $cB=S("A:cB");s/(\s+)/$cB$1/g if(/^        \S/ );
     $ti=S("D:ti");s/(\s+)/$ti$1/g if(/^         \S/);
-    s/(\s|[^-\d])([A-Z_][A-Z0-9]*_[A-Z_0-9]+)\b/$1$o$2$z/g;
-    s/(\s|[^-\d])([a-z_][a-z0-9]*_[a-z_0-9]+)\b/$1$Y$2$z/g;s/(" )([^" ]+? \s?[^" ]*?)( "   )/$p$1$M$2$p$3$z/gx; # intrlEvd sngl&&dbl-quOtzBlO2get singlz4regX;
-    s/([*])([^*]{1,32})(\1)/$r$1$C$2$r$3$z/g;           s/([$q])([^$q ]+?\\s?[^$q ]*?)([$q])/$p$1$m$2$p$3$z/gx;s/([^m])(\{|\})/$1$W$2$z/g;
+    s/(?<!\dm)(\s|[^-\d])([A-Z_][A-Z0-9]*_[A-Z_0-9]+)\b/$1$o$2$z/g; # intrlEvd sngl&&dbl-quOtzBlO2get singlz4regX;
+    s/(?<!\dm)(\s|[^-\d])([a-z_][a-z0-9]*_[a-z_0-9]+)\b/$1$Y$2$z/g;s/(" )([^" ]+? \s?[^" ]*?)( "   )/$p$1$M$2$p$3$z/gx;
+    s/([*])([^*]{1,32})(\1)/$r$1$C$2$r$3$z/g;           s/([$q])([^$q ]+?\\s?[^$q ]*?)([$q])/$p$1$m$2$p$3$z/gx;s/(?<!\dm)(\{|\})/$W$1$z/g;
     s/(\()([^\)]{1,32})(\))/$O$1$B$2$O$3$z/g; # s/\b([a-z_]+)(\()([^\)]{0,32})(\))/$G$1$O$2$M$3$O$4$z/g;
     s/\b(\$)([A-Z][0-9A-Z_]+)\b/$S$1$C$2$z/gi;$Ab=S("AbBI");s/(\s)([0-9A-Z_]+)(;)/$1$Ab$2$z$w$3$z/gi;s/(-[A-Z])(\s|\.)/$o$1$z$2/gi;
     s/(\b|\d+m)(Yes)\b/$1$G$2$z/gi ;s/([-]{3,})/$c$1$z/g;my $U=S("A:U");s/^(    )(\*)(  \s+)(\S)/$1$U$z$3$w$4/g;
-    s/(\b|\d+m)(No )\b/$1$F$2$z/gix;s/([.]{3,})/$W$1$z/g;s/([^\e])(\[|\])([^-\e])/$1$T$2$z$3/g;' | lS; } # lookz quIte nIce sO finished 4 now;
+    s/(\b|\d+m)(No )\b/$1$F$2$z/gix;s/([.]{3,})/$W$1$z/g;s/(?<!\e)(\[|\])([^-\e])/$T$1$z$2/g;' | lS; } # lookz quIte nIce sO finished 4 now;
 Al pdf8='pdoc Font::TTF::Manual'; # to hopefully learn how to gNr8 .f0x f8 fIlz into .tf0x into .ttf (but there's many 4-letr tAblz 2 lern how 2 manipul8);
 pman() { if   [[ $# -gt 0 ]]; then MT="$1"; # ManTopic; trying to run plain man pages through a colorizer similar to pdoc above but 4 man;
            if [[ $# -gt 1 ]]; then MT="$2";MG="$1"; else MG='1'; fi; # ManTopic; tryng2run plain man pages through a colorizer similar to pdoc above but 4 man;
          else MT='man'; fi; #ec "DA:$@, MG:$MG, MT:$MT;"; # 2du:accept `pm 3 printf` && set MG ManGroup or whatever 1st then MT as $2;
   man "$@"|pe "\$MT=qq($MT);"'$T=S("T");$A=S("A");$LG=S("La:GbBID");$LP=S("L:PBIO");$Fb=S("FbI");s/(^|\s+)([A-Z]+[a-z$q]*)/$1$Fb$2$z/g if(/^[A-Z]+/);
-    s/\b(\w+)(::)/$C$1$T$2/g;s/\b(\d{4})(-)(\d\d)(-)(\d\d)\b/$1$W$2$o$3$W$4$Y$5$z/g;s/(\(\))/$W$1$z/g; #s/([:,])/$w$1$z/g;s/(\D)(;)/$1$W$2$z/g; # try2colrIze basic punctu8ion early;
+    s/\b(\w+)(::)/$C$1$T$2/g;s/\b(\d{4})(-)(\d\d)(-)(\d\d)\b/$1$W$2$o$3$W$4$Y$5$z/g;s/(\(\))/$W$1$z/g; #s/([:,])/$w$1$z/g;s/(\D)(;)/$1$W$2$z/g;
     s/(\s+!)/$1$C/g if(s/^(\s{4})($MT\s+)(-)(\s+)/$1$LG$W$2$o$3$z$4/i);s/(\D[^m])(Perl)\b/$1$LP$2$z/gi;s|(//[^\n]*)|$c$1$z|g;s/\b($MT)([^:])/$LG$1$z$G$2/gi;
     s/(\*)([a-z_][0-9a-z_]*)/$M$1$A$2$z/gi;s|(/\*[^*]+)(\*)(/)|$c$1$c$2$c$3$z|g;s/(NULL)/$p$1$z/g;s/(HTTPS?)/$C$1$z/gi;
     s/\b(if|elsif|else|die|new|use|my|not|for|while|defined|length|unless)\b/$Y$1$z/g; # sub-hedrz wi Only 2spAcz,mAin paragraphz wi 4spAcz,indNtz 8 && 9 BlO;
@@ -1148,8 +1176,9 @@ Xv8() { if     [[  $#       -ge  1  ]]; then Xp Hv8f="$1"          ;    fi;   # 
           elif [[ "$1"       == "k" ]]; then Xp Hv8f="$HOME/dox/2du/know.ls"                ; shift; # nEd2 tSt BlO2mksure work rIt&&glob l8r||disAbl4!SKp?;
           elif [[ "$1"       == "i" ]]; then shift;$HEdt +\'\" "$@"                         ;return 0; # mAB alias as vI?;
           elif [[ "$1"      == "pm" ]]; then shift;$HEdt +\'\" "$@" $HOME/dvl/?8/?8.pm      ;return 0; # shud get all Oct [abcdfk]8.pm PerlModulz @1nc hOpfuly;
-          else                  Xp Hv8f="$1";Xp Hv8e="$2";shift;fi;$HEdt +\'\" $Hv8f $Hv8e  $@ ; # try2lOdpRamz in2 %ENV 4 a8:upd8 2 autO-Uz 4tSt aftr editing;
-        elif   [[ "$Hv8f"    != ""  ]]; then                       $HEdt +\'\" $Hv8f $Hv8e     ; fi; } # mAB betr2sAv $@ nstd thN split on spAcz4 multipl fIlz;
+          else                               Xp Hv8f="$1";shift;                                  # try2lOdpRamz in2 %ENV 4 a8:upd8 2autO-Uz 4tSt aftr editing;
+            if [[  $#       -ge  1  ]]; then Xp Hv8e="$1";shift; fi; fi;$HEdt +\'\" $Hv8f $Hv8e "$@" ; # mAB betr2sAv $@ nstd thN split on spAcz4 multiplfIlz;
+        elif   [[ "$Hv8f"    != ""  ]]; then                            $HEdt +\'\" $Hv8f $Hv8e      ; fi; }
  nv() { if     [[  $#       -ge  1  ]]; then Xp Hv8e= ; # sAm az v8 abov but wi Altern8 Editor (NeoVim instead of standard Vim);
           if   [[ "$1"       == "v" ]]; then Xp Hv8f="$HOME/.vimrc"                         ; shift;
           elif [[ "$1"       == "z" ]]; then Xp Hv8f="$HOME/.zshrc"                         ; shift;
@@ -1161,10 +1190,11 @@ Xv8() { if     [[  $#       -ge  1  ]]; then Xp Hv8f="$1"          ;    fi;   # 
           elif [[ "$1"       == "x" ]]; then Xp Hv8f="$HOME/.Xrc"                           ; shift;
           elif [[ "$1"       == "2" ]]; then Xp Hv8f="$HOME/dox/2du/2.du"                   ; shift;
           elif [[ "$1"       == "k" ]]; then Xp Hv8f="$HOME/dox/2du/know.ls"                ; shift;
-          elif [[ "$1"       == "i" ]]; then shift;$HAEd +\'\" "$@" $HOME/.config/nvim/init.*;return 0;
-          elif [[ "$1"      == "pm" ]]; then shift;$HAEd +\'\" "$@" $HOME/dvl/?8/?8.pm       ;return 0;
-          else                               Xp Hv8f="$1";Xp Hv8e="$2";shift;fi;$HAEd +\'\" $Hv8f $Hv8e  $@ ;
-        elif   [[ "$Hv8f"    != ""  ]]; then                                    $HAEd +\'\" $Hv8f $Hv8e     ; fi; }
+          elif [[ "$1"       == "i" ]]; then shift;$HAEd +\'\" "$@" $HOME/.config/nv*/init.*;return 0;
+          elif [[ "$1"      == "pm" ]]; then shift;$HAEd +\'\" "$@" $HOME/dvl/?8/?8.pm      ;return 0;
+          else                               Xp Hv8f="$1";shift;
+            if [[  $#       -ge  1  ]]; then Xp Hv8e="$1";shift; fi; fi;$HAEd +\'\" $Hv8f $Hv8e "$@" ;
+        elif   [[ "$Hv8f"    != ""  ]]; then                            $HAEd +\'\" $Hv8f $Hv8e      ; fi; }
 #   (upd|loc)8  already above near e (which should eventually wrap v8?)
 #l    loc8=' locate'; #  loc8 :             locate|find # f is already find above
 # F5QMGkI3:while trying2`pmei Moose`a tSt sugSted PAR::Dist having an `up` so maybe unalias this in case && ck. u && up used2alias Pip:Utl:updt B4 U8:upd8;
@@ -1180,8 +1210,7 @@ Al     Uni='   uniq';alias Un='Uni';alias Unc='Un -c'; # just count?;
 #l       d='   dic ';
          d() { dic  "$@"; }  # unalias   d && redefining as simple function wrapper resolves         param alias expansion problem (but still will glob)
 Al       D='   dfc '; #                            ("D" Used2alsOBshort4 pronunC8ion of "define" too, before realloc8ion to administr8ion DiskFreeColor)
-Al       Ys='yt-dlp --ignore-config --skip-download --no-cache-dir --no-playlist --write-auto-subs --write-subs --sub-langs en-orig,en --sub-format json3 --write-info-json -o "/home/pip/.tmp/`d8`-U2b.subs/%(id)s.%(ext)s"'; # "https://www.youtube.com/watch?v=brNAuoFi2Xo" "https://www.youtube.com/watch?v=q-N7GzMvLsQ"
-Al       Y=' yt-dlp'; # OCBLNEWS:shifted Gnome Help yelp to UpCase Y && mapd low-y to YouTube-DownLoadProject (like U2b alias already,U8 stil nEdz upd8);
+#l       Y=' yt-dlp'; # OCBLNEWS:shifted Gnome Help yelp to UpCase Y && mapd low-y to YouTube-DownLoadProject (like U2b alias already,U8 stil nEdz upd8);
 #l       y='   yelp'; # J54MClip:Oni 2day had2 `sz;auu;ai dfc xclip irssi`;
 #l spf=superfile; # Q8AMDspf:ckot HTTPS://SuperFile.Dev 4 nice altern8ive2yazi;
 y() { # PC2LHUNT:just lernd of yazi as gr8 vim-lIke term fIle-brwsr from TypeCraft on U2b so swapped old y && Y yt-dlp && yelp && cmNtd y 4 func hEre 2 map;
@@ -2310,7 +2339,7 @@ alias dfcma='df|hdn 1|c8 0-4|ped '"'"'s/(Use)(d\t)/$W$1$O$2$G\t/;
     s/$/\n$df\t\t${G}Avail${g}able$p%$w:\t$aS$as$p%$z/ if($ap);'"'";
 # O44M4444:abov commaz && colrz top && botm lInz of df (wich I wantd2ck progrS whN syncing Oni's 2TB in2 unUzd half of 4TB drIv in dock); 2du:rEcalc Use%.0123;
 alias dfc8='dfcma';    # P.S. I think the above which I just slapped 2gethr whIl watchng U2b && ckng sync progrS sO quikly kikz the ass of `df -h` && `dfc`2 ?;
-alias dfw8='dfc8;w8k 888;dfc8;w8k 888;dfc8;w8k 888;dfc8;w8k 888;dfc8;w8k 888;dfc8;w8k 888;dfc8;w8k 888;dfc8;w8k 888;dfc8;w8k 888;dfc8;w8k 888;dfc8;ec "Done!";';
+alias dfw8='dfc8;w8k 888;dfc8;w8k 888;dfc8;w8k 888;dfc8;w8k 888;dfc8;w8k 888;dfc8;w8k 888;dfc8;w8k 888;dfc8;w8k 888;dfc8;w8k 888;dfc8;w8k 888;dfc8;O "Done!";';
 rsynroot() {           # /[A-ort-v]*         as root to skip media mnt proc && sys
   ec 'rsync -av --delete /s[bn]*       /media/pip/Oni4TB-N3LM6666/'; # sbin && snap
   ec 'rsync -av --delete /[behiloruv]* /media/pip/Oni4TB-N3LM6666/'; }

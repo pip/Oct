@@ -60,6 +60,7 @@
 #         '[8, 16, 32, 64, 128, 256]'     # I've ofcors rEfInd rEsultz with compacting tItNing progression 2 pulverize prEsNtd Xampl Py-cOd (prSNt paragraph);
 package     Oct::a8;  # HTTPS://Sheet.Shiar.NL/perl DscrIbz Perl v5.38 l8St mOst rEcNt fE8urz wich can get NAbld, thN oldr rElEases are also listed 2knO;
 use warnings;use  strict;use utf8;use v5.22;use open qw[:std :encoding(UTF-8)];use Encode;use Path::Tiny;use Time::HiRes qw(sleep gettimeofday);
+use Scalar::Util qw(openhandle reftype);use Errno qw(EBADF); # both uses added 2 check 4 closed handles supplied 2 OPN so they pass thru or eror as intended;
 require         Exporter;  # add new colr systM; NC6LDSNT:rmvd old ygTbUDSN single-variables: $t $T $u $U $d $D $s $S $n $N  2 see if they're used anywhere?;
 use base     qw(Exporter); # mainly exporting global utility functions && variables originally inherited from c8.pm as well as a few f8.pm d8a structures
 our @EXPORT= qw(bfr8c    b8c    d8c   dur8c @d8cl @d8cS  a8c   chti  c8fn gnp8  S2 c2 S c sS olde lodl @Monz @Mon    %mc2F %mc2b %mF2c %mb2c @Kana %sb10 %sb210
@@ -68,7 +69,7 @@ $qq $q $z $Sz $k $r   $o    $y    $g     $c $Sa $Sb  $m    $p    $w  tstc    $K 
   PrfM   $bk   $br   $bo   $by   $bg    $bc   $bb   $bm   $bp   $bw %plds   $hK   $hR   $hO   $hY   $hG   $hC   $hB   $hM   $hP   $hW DmC h2rl  rl2h     @sb93k
   xrtr %xrth XE sf pf     $pP pP t1             cn chmp  chip  co   %pldS   $HK   $HR   $HO   $HY   $HG   $HC   $HB   $HM   $HP   $HW %pldh hl $pfil upd8
  $tnhf $ucdf spff spfd spfX spfs shfl  reso $Auth %cmsp %p8k2 @p82k  chp8 aw8 S2f4 c2f4 dm2u cdst %crgb %cbrt @snls @mrls %cdrd %cdrn    %nrgb $lfil drkh $dbug
-                                                                                                                 o4 o5 o8 o9 s4 s5 O P E N F e4 e5 e8 e9 eN);
+                                                                                                              O8 o4 o5 o8 o9 s4 s5 O P E N F e4 e5 e8 e9 eN);
  # of 52 posibl sngl-letr var nmz,a8 Xportz 20,$b && $a unavail,sOshudB thEs 30 lFt4quik shortSt nAmz: 'def hij l n    stuv x', 'A  DEF HIJ L N  Q STUV X Z';
 #ur @EXPORT_OK   = qw($d $e $f  $h $i $j  $l  $n  $q  $s $t $u $v $x  $A  $D $E $F  $H $I $J  $L  $N  $Q  $S $T $U $V  $X  $Z); # scoop up abov as Dflt clrz;
 our %EXPORT_TAGS = ('all'  => [ qw($d $e $f $h $i $j $l $n $q $s $t $u $v $x $A $D $E $F $H $I $J $L $N $Q $S $T $U $V $X  $Z $Sz $Sa) ],
@@ -76,7 +77,7 @@ our %EXPORT_TAGS = ('all'  => [ qw($d $e $f $h $i $j $l $n $q $s $t $u $v $x $A 
                    #'b64'  => [ qw(CardB64   B64Card HandB64  B64Hand       ) ],
                    #'pd8a' => [ qw(                %pd8a   %zdnh %zplf %zloh) ],
                    ); # just load all singles (skipping sort $a && $b [&& $z] );
-our $VERSION='0.000_001';our $d8VS='QBHLEgo8';our $Auth='PipS <PipStuart@GMail.Com>'; # abov not!Xporting $b sinc cOlIdz with sort{$a<=>$b}; unalloc'd sOlOz^;
+our $VERSION='0.000_001';our $d8VS='QC6LFULL';our $Auth='PipS <PipStuart@GMail.Com>'; # abov not!Xporting $b sinc cOlIdz with sort{$a<=>$b}; unalloc'd sOlOz^;
 our $dbug=0;our $ucdf= eval('use Color::Similarity::RGB qw(distance);1') || 0; # try2set UseColorDistncFlag if optnl module is avail; /defhijlnqstuvx/i+/AZ/^;
 BEGIN{ # METHOD NAME ALIASES  # HTTPS://StackOverFlow.Com/questions/17543925/getting-used-only-once-possible-typo-warning-when-aliasing-subroutines
   *sf = \&F; *s4 = \&F; *O = \&o8;
@@ -374,8 +375,11 @@ sub cn{if(!@_ && !-t STDIN){ (@_=decode('UTF-8',join(''  ,<STDIN>)));}
   for    ( @_){chomp;} return(@_);} sub chmp{return(cn(@_));} # just try 2 XpOz bAsic UTF8 ChompNewline && ChopOff 2 shL (chip 4 chop BlO);
 sub co{if(!@_ && !-t STDIN){ (@_=decode('UTF-8',join(''  ,<STDIN>)));}
   for    ( @_){chop ;} return(@_);} sub chip{return(co(@_));} # above && mappings could be like Chimps chomp chopping chips can code cn co;)
-sub  N{say STDOUT @_;return(1);} # not sure if sayz nEd '' nstd of lIkely MpT @_ ?!;
-sub eN{say STDERR @_;return(1);} # 4 some rEason,without shifting 4m@ string off @_ 1st BlO,this was tkng @_ in scalR contXt&&just rEtrning 2as argcnt,why?!;
+#   Open-utf8 BlOw with already declared as my $hndl, $drcn, $path; just a shorthand 2 wrap open && autoset binmode u8 on same parameters; stil nEd2clOz l8r!;
+sub O8{if(@_ == 3 && length($_[1]) && length($_[2])){my $retn=open(@_);if($retn){binmode $_[0],':encoding(UTF-8)';return($retn);}}else{return(0);}}
+sub  N{if(@_){my $hndl=openhandle($_[0]);if(defined($hndl)){shift;return(say {$hndl} join('',@_));} # N nEdz 2ck4 OpNhndl 2knO2 say 2it rathr thanDfalt STDOUT;
+    my $type=reftype($_[0]) // '';if($type eq 'GLOB' || $type eq 'IO'){$! = EBADF;return;}} return(say STDOUT join('',@_));}
+sub eN{return(say STDERR join('',@_));} # 4 some rEason,wiot shftng 4m@ string off @_ 1st BlO,this was tkng @_ in scalR contXt&&just rEtrning 2as aRgcnt,Y?!;
 sub F {my $f4mt='';$f4mt=shift(@_) if(@_); #return(sprintf($f4mt,@_)); # wrOt F f4mt pRser wich loopz callz 2 sprintf with just rIt numb of Rgz 2 consume;
        my $retn='';my $Rgct=0;my @RgUz;if(length($f4mt)){my $fm=$f4mt;while($fm =~ /(^|[^%])%[^%]/ && $fm =~ s/^([^%]*?|%%)*%([^%])/$2/){ # `pm 1 printf`listz:
       if($fm =~ s/^[-#0 +'I]*(\*?\d*\$?)?\d*\.?(\*?\d*\$?)?\d*[hlqLjzZt]?[hl]?[diouxXeEfFgGaAcsCSpnm]//){my($d1,$d2)=($1,$2);
@@ -383,32 +387,35 @@ sub F {my $f4mt='';$f4mt=shift(@_) if(@_); #return(sprintf($f4mt,@_)); # wrOt F 
         $Rgct++;}} unless(@_ || $Rgct){$f4mt=~ s/(%%)/%/g;$retn=$f4mt;} # shud kEp 4m@z wi no RgUmNtz; mAB F shud assign2 our $F (like Zsh) && just return(1)?;
     while(@_ && $Rgct){@RgUz=();for my $Rndx(1..$Rgct){push(@RgUz,shift(@_));} # … diouxXfeEgGcs && shud ck pl;
       $retn.=sprintf($f4mt,@RgUz);}} return($retn);} # pRs && conc8N8 sf callz in loop 2 consume hopefully proper number of specified Rgz;
-sub P {o8(F(@_))  ;return(1);} #[pip@OniQAIM3tbj~]pa 'P("dec:%4d; str:%8s;\n",63,sixthrE,4095,fournIne);'; # lookz lIk Perl duz not loop2consume Xtra RgUmNtz!;
-                               # Redundant argument in sprintf at /home/pip/lib/Oct/a8.pm line 367. # dec:  63; str: sixthrE; # my Zsh printf duz loop2consume;
-sub s5{return( F(@_) . "\n");} # these cannot just append newline 2 arglist 2 output Bcuz Perl pf duz not consume...
-sub o5{ P(@_); N();return(1);} # && cannot modify ReadOnly value Either, sO rEwrIting 2 just call N @ Nd; Whoops! s5 needs 2 apNd \n nstd of calling N;
-sub e9{e8(@_,"\n");return(1);} sub e4{e8(F(@_));return(1);} sub e5{e8(F(@_),"\n");return(1);}
-sub o9{o8(@_,"\n");return(1);} # 2du:cnsidr mkng new sub:en() mABjust alias2 o8(wich iz lIk prnt or`en`)&&ec()||o9(outf8 wi9NewlIn)2BlIk say||Dflt shL`echo`;
-sub o8{my $Uflg=1;my $cflg=0;my $Stxt='';return(1) unless(@_);my $ncfl=0;$ncfl=1 if((exists($ENV{'NO_COLOR'}) && $ENV{'NO_COLOR'})); # || !-t STDOUT);
-  my $sofh; # StdOutOldOrigFileHandle; # only accepts single RgUmNt among -h -u -c az 1st pRam BlO,nO looping 4 combIning -cu yet whIl -h can proly stA IsOl8d;
+sub P {if(@_){my $hndl=openhandle($_[0]);if(defined($hndl)){shift;return(o8($hndl,F(@_)));}      #  P nEdz 2ck4 openhndl 2 knO 2 pass it thru 1st 2 o8, not! F;
+    my $type=reftype($_[0]) // '';if($type eq 'GLOB' || $type eq 'IO'){$! = EBADF;return;}} return(o8(F(@_)));}
+sub s5{return( F(@_) . "\n");} # abov && BlOw can take optional open for writing filehandles wich must be Dtected && tested 4 validity 2 return correct valUz;
+sub o5{my $prtn;if(@_){my $hndl=openhandle($_[0]);if(defined($hndl)){shift;                 $prtn=P($hndl,@_);return($prtn) unless($prtn);return(N($hndl));}
+    my $type=reftype($_[0]) // '';if($type eq 'GLOB' || $type eq 'IO'){$! = EBADF;return;}} $prtn=P(      @_);return($prtn) unless($prtn);return(N(     ));}
+sub e9{return(e8(@_,"\n"));} sub e4{return(e8(F(@_)));} sub e5{return(e8(F(@_),"\n"));}
+sub o9{return(o8(@_,"\n"));} # decided not! 2 further alias en() 2 o8() && ec() 2 o9(). leave those `echo` aliases to Zsh only; # BlOw:StdOutOldOrigFileHndl;
+sub o8{my $Uflg=1;my $cflg=0;my $Stxt='';return(1) unless(@_);my $sofh;my $ncfl=0;$ncfl=1 if((exists($ENV{'NO_COLOR'}) && $ENV{'NO_COLOR'})); # || !-t STDOUT);
+  # 2du:consider clearing Uflg or setting cflg here based on perhaps new HnoU or Hnoc ENV varz 2 togl auto utf8 or colr?;
 # if(defined($_[0]) && $_[0]=~  /^-?-([uhc])(elp|tf8|flg|olo?r)?(\s?|$)/ ){ # mAB nEd 2 tSt if BlO s/// is trying 2 modify ReadOnly $_[0]?;
 #                      $_[0]=~ s/^-?-([uhc])(elp|tf8|flg|olo?r)?(\s?|$)//; if($1 eq 'u'){$Uflg=0;}elsif($1 eq 'c'){$cflg=1;}else{
 #     $Stxt=" o8 Help text - autom8 printing out UTF-8 encoded texts which may also include ANSI escape codes for colors or SGR attributes (out8 utf8 and o9);
 #This is basically an example of a manipul8ion parameter, but may not make standalone CLI wi ARGV (i.e., for now o8 is just a Perl sub that must have these...
 #-h - show this Help text;  ... options given as only the very first function parameter and almost anything else is output, where o9 just appends newline too);
 #-u - disable default Utf-8 encoding;";};shift(@_);}; # DcIded to treat tXt strictly as d8a (lIk Zsh O && o8). -help, -u encoding optn, && -color can B sepR8!;
-  $Stxt.=join('',@_);$Stxt=sS($Stxt) if(!$cflg && $ncfl); # 2du:mk sS call hEr Only strip colrz,!othrSGR@z;
+  if(@_){my $hndl=openhandle($_[0]);if(defined($hndl)){shift;$Stxt= join('',@_);$Stxt=sS($Stxt) if(!$cflg && $ncfl);return(print {$hndl} $Stxt);}
+    my $type=reftype($_[0]) // '';if($type eq 'GLOB' || $type eq 'IO'){$! = EBADF;return;}}
+  $Stxt.=join('',@_);$Stxt=sS($Stxt) if(!$cflg && $ncfl); # 2du:mAB mk sS call hEr Only strip colrz,!othrSGR@z?;
   if(defined($Stxt) && length($Stxt)){ # mA want2ck Dflt $_ or STDIN if!givN pRam2prnt ANSI SKpd colors on UTF-8 STDOUT or flag 4 ERR insted?;
     # BlO select && dollar-pipe=1 mAkz $out8 unbufrd 4 progrS without nwlInz; probably shud figure out how 2 restore buffering again after done printing also!;
     open my $out8,'>&',STDOUT or die "Can't open  duplic8 STDOUT handle: $!";if($Uflg){binmode $out8,':encoding(UTF-8)';};
       $sofh=select($out8);$|=1;select($sofh);print {$out8} $Stxt; # now restores selection AgN right away aftr setting autoflush, thN printz thru Xplicit hndl;
     close   $out8             or die "Can't close duplic8 STDOUT handle: $!";} return(1);} # allowz intrmeD8 printz whN!nEdng2manipul8 aggreg8!;
-sub e8{my $Uflg=1;my $cflg=0;my $Stxt='';return unless(@_);my $ncfl=0;$ncfl=1 if((exists($ENV{'NO_COLOR'}) && $ENV{'NO_COLOR'}));my $sofh; # || !-t STDOUT);
+sub e8{my $Uflg=1;my $cflg=0;my $Stxt='';return(1) unless(@_);my $ncfl=0;$ncfl=1 if((exists($ENV{'NO_COLOR'}) && $ENV{'NO_COLOR'}));my $sofh; # || !-t STDOUT);
   if(defined($_[0])){$Stxt.=join('',@_);$Stxt=sS($Stxt) if(!$cflg && $ncfl); # 2du:mk sS call hEr Only strip colrz,!othrSGR@z;
   if(defined($Stxt) && length($Stxt)){ # mA want2ck Dflt $_ or STDIN if!givN pRam2prnt ANSI SKpd colors on UTF-8 STDERR or flag 4 OUT insted?;
     open my $err8,'>&',STDERR or die "Can't open  duplic8 STDERR handle: $!";if($Uflg){binmode $err8,':encoding(UTF-8)';};
       $sofh=select($err8);$|=1;select($sofh);print {$err8} $Stxt;
-    close   $err8             or die "Can't close duplic8 STDERR handle: $!";}}return(1);} # e8 does!tSt 4 -h --help or -c or -u flagz either;
+    close   $err8             or die "Can't close duplic8 STDERR handle: $!";}}return(1);} # e8 does!tSt 4 -h --help or -c or -u flagz either anymore(lIk o8);
 sub spff{my $frmt='%12.12f';if(@_&& defined($_[0])&& $_[0]=~/%/){$frmt=shift(@_);}if(@_){  return(F("%16s",F($frmt,@_)));}} # SPFfloat,dec,HX,Ss;
 sub spfd{my $frmt='%03d'   ;if(@_&& defined($_[0])&& $_[0]=~/%/){$frmt=shift(@_);}if(@_&& defined($_[0])&& $_[0]=~/^\d+$/){return(sprintf($frmt,@_));}} # !F?;
 sub spfX{my $frmt='%02X'   ;if(@_&& defined($_[0])&& $_[0]=~/%/){$frmt=shift(@_);}if(@_&& defined($_[0])&& $_[0]=~/^\d+$/){return(F($frmt,@_));}}
@@ -4347,18 +4354,385 @@ Oct::a8 - Autom8 exports of fundamental Oct functionality
 
 =head1 VERSION
 
-This documentation refers to version 0.000_001 of Oct::a8 on d8VS (P44MKPOD) when this code is based and released on.
+This describes version C<0.000_001> of C<Oct::a8>, source d8VS
+C<QBJLCats>. The OPENF additions were prepared as draft C<QBJLDANC>
+before being included in the existing module source (which was not
+originally changed by ChatGPT's draft).
 
 =head1 SYNOPSIS
 
   use Oct::a8;
 
-  # show some example usage
+  O('hello');
+  N();
+  o5(         '%s:%04d', 'item', 8);
+  e9('warning: ', 'example');
+  my $text= F('%s:%04d', 'item', 8);
+  my $line=s5('%s'     , 'item');
 
 =head1 DESCRIPTION
 
-This module is primarily a collection of variables and functions which are automatically exported as fundamental throughout Oct. This module also defines
-objects which represent the .Hrc file format as a data-structure in memory which can override the default exports.
+This module is primarily a collection of variables and functions which
+are automatically exported as fundamental throughout Oct. This module also
+defines objects which represent the .Hrc file format as a data-structure in
+memory which can override the default exports.
+
+=head1 OPENF TEXT OUTPUT
+
+OPENF is Oct's common text-output interface for Perl scripts and the Zsh
+command line. The five principal names are C<O>, C<P>, C<E>, C<N>, and C<F>.
+Eleven aliases and variants complete a family of sixteen names.
+
+The naming distinguishes literal text, formatted text, destination, and an
+optional appended newline. C<4> is pronounced "for", recalling the "f" in
+C<printf> and C<sprintf> (standing for "formatted"); C<5> adds one newline
+to a C<4> form. C<8> names literal UTF-8 output, and C<9> adds one newline
+to an C<8> form.
+
+=head2 The sixteen names
+
+The table describes the ordinary calls without an explicit filehandle.
+"String" means a return value in Perl and the variable C<F> in Zsh.
+"LF" means one newline character, not a replacement for existing newlines.
+
+=begin text
+
+    Name    Input        Destination/result    Appended LF
+    ----    ---------    ------------------    -----------
+    O       literal      STDOUT                no
+    P       formatted    STDOUT                no
+    E       literal      STDERR                no
+    N       none         STDOUT                yes
+    F       formatted    string                no
+    o4      formatted    STDOUT                no
+    o5      formatted    STDOUT                yes
+    o8      literal      STDOUT                no
+    o9      literal      STDOUT                yes
+    e4      formatted    STDERR                no
+    e5      formatted    STDERR                yes
+    e8      literal      STDERR                no
+    e9      literal      STDERR                yes
+    s4      formatted    string                no
+    s5      formatted    string                yes
+    eN      none         STDERR                yes
+
+=end text
+
+In Perl, C<O> aliases C<o8>, C<P> aliases C<o4>, C<E> aliases C<e8>, and
+C<F> aliases C<s4>. The Zsh declarations provide corresponding aliases
+and functions in the repository's F<.zshenv>.
+
+=head2 Literal output: O, o8, E, e8, o9, e9
+
+C<O> and C<o8> concatenate their text arguments without inserted spaces.
+C<E> and C<e8> do the same on STDERR. C<o9> and C<e9> additionally append
+one newline to their respective destinations.
+
+  O( 'ab', ' cd');              # STDOUT: "ab cd"
+  o9('ab', ' cd');              # STDOUT: "ab cd\n"
+  E( 'warning: ', 'example');   # STDERR: no  appended newline
+  e9('warning: ', 'example');   # STDERR: one appended newline
+
+Text such as C<-h>, C<--help>, C<-u>, C<-n>, and C<%s> is data, not a
+request to change the wrapper's options. A backslash followed by C<n>
+inside a literal argument remains those two characters.
+
+These routines concatenate rather than format their arguments. Color
+filtering under C<NO_COLOR> is a separate policy described below.
+
+=head2 Newline alone: N and eN
+
+Call C<N()> to write a newline to STDOUT, or C<eN()> to write one to
+STDERR. These are the portable newline-only calls.
+
+  N();
+  eN();
+
+Use C<o9> or C<e9> when text should precede the newline. Payload arguments
+to C<N> and C<eN> are not part of the shared cross-language contract:
+the current Perl implementations do not handle them uniformly.
+
+=head2 Formatted output: P, o4, o5, e4, e5
+
+The first ordinary argument is a format string. Remaining arguments
+supply its values. C<P> and C<o4> write to STDOUT; C<e4> writes to STDERR.
+C<o5> and C<e5> append one newline after the complete formatted result.
+
+  P( '%s:%04d', 'item', 8);     # STDOUT: "item:0008"
+  o5('%s:%04d', 'item', 8);     # STDOUT: "item:0008\n"
+  e5('%s: %s', 'warning', 'example');
+
+Oct's Perl formatter attempts to repeat the format while consuming
+additional argument groups, following the useful behavior of Zsh's
+C<printf> rather than Perl's usual single C<sprintf> application.
+
+  P('%s:%d;', 'a', 1, 'b', 2);  # "a:1;b:2;"
+
+The newline variants append once after all groups, not once per group.
+An existing trailing newline is preserved, so another newline produces
+a blank line.
+
+=head2 String results: F, s4, s5
+
+In Perl, C<F> and C<s4> return a formatted string without writing to
+STDOUT or STDERR. C<s5> returns the same result with one appended newline.
+
+  my $text=F( '%s:%04d', 'item', 8);  # "item:0008"
+  my $line=s5('%s'     , 'item');     # "item\n"
+  my $pcnt=F( '%%');                  # "%"
+
+In Zsh, C<F> and C<s4> use C<printf -v F> to assign the formatted result
+to the shell variable C<F>. C<s5> assigns a result ending in a newline.
+
+  F  '%s:%04d' item 8
+  O  "$F"
+  s5 '%s'      item
+  O  "$F"
+
+The matching contract is the resulting text and absence of unintended
+output. Perl returns the string; Zsh stores it. Zsh functions return
+status codes, not string values. In particular, shell command substitution
+removes trailing newlines and is unsuitable for retrieving C<s5>'s exact
+stored value.
+
+The Perl string functions do not use a true/false success convention.
+An empty string and the string C<0> can both be valid results.
+
+=head2 Formatting supported by the shared fixtures
+
+The existing fixtures cover empty and literal formats, C<%%>, C<%s>,
+C<%d>, C<%04d>, C<%X>, C<%.2f>, C<%*s>, and C<%*.*f>, together with
+complete repeated argument groups and UTF-8 string values.
+
+For example:
+
+  my $text=F('%*.*f', 6, 2, 1.25);  # "  1.25"
+
+This is tested coverage, not a claim that all C<printf> dialects match.
+The Perl argument-counting parser is still experimental. Positional
+formats, missing values, incomplete argument groups, invalid formats,
+length modifiers, C<%b>, C<%q>, and C<%n> need explicit decisions and tests
+before they can be advertised as a common interface.
+
+For untrusted text, use a literal-output routine or a fixed format:
+
+  O(      $text);
+  P('%s', $text);
+
+=head2 UTF-8, color policy, and streams
+
+The default Perl C<o8> and C<e8> paths duplicate their standard output
+handle, apply C<:encoding(UTF-8)>, enable autoflush on the duplicate, and
+restore the previously selected Perl output handle before printing.
+They close their own duplicate, not the original STDOUT or STDERR.
+
+Pass decoded Perl character strings for UTF-8 encoding. Already-encoded
+byte strings are a different input contract and should not be assumed
+to survive another encoding operation unchanged. Zsh writes the bytes
+of its arguments; the shared fixtures supply UTF-8 bytes.
+
+The default literal and formatted output paths use C<o8> or C<e8>.
+The newline-only implementations currently write directly to their
+standard streams. OPENF is presently a text interface; arbitrary binary
+I/O and general streaming guarantees are not part of its tested contract.
+
+When Perl's C<NO_COLOR> environment value is nonempty and true, C<o8>
+and C<e8> call C<sS> (C<Oct::a8>'s Substitute-or-Strip-out-eScapes) on
+their assembled text. The Zsh wrappers currently have no corresponding
+filter (but can be piped through C<sS> from the command-line similarly.
+The shared fixtures remove C<NO_COLOR> from worker environments; they do
+not establish equivalence when that policy is enabled. C<F>, C<s4>, and
+C<s5> produce strings without that output-path filtering.
+
+=head2 Optional Perl filehandles: provisional interface
+
+The intended extension accepts an already-open lexical handle or glob
+reference before the text or format in the STDOUT family:
+
+  O( $hndl,       'text');
+  P( $hndl, '%s:%04d', 'item', 8);
+  N( $hndl);
+  o9($hndl,       'text');
+  o5($hndl, '%s', 'text');
+
+These examples express the intended API, not a completed compatibility
+guarantee. The current source needs the routing correction described in
+L</Current implementation notes for review> before exclusive routing can
+be relied upon.
+
+C<Scalar::Util::openhandle> recognizes an open or tied handle.
+C<reftype> identifies ordinary closed C<GLOB> or C<IO> references so that
+they can fail with C<EBADF> instead of becoming text on STDOUT. An open
+handle is not necessarily writable, and a write can still fail.
+
+The caller owns a supplied handle: the intended rules are to preserve
+its encoding, buffering, and lifetime, and to avoid changing Perl's
+selected output handle. In particular, OPENF must not silently force
+UTF-8 onto an existing caller-configured byte stream.
+
+  my $buff='';
+  open my $hndl, '>:encoding(UTF-8)', \$buff or die $!;
+  # Intended usage after the routing correction:
+  O(      $hndl, 'café');
+  N(      $hndl);
+  close   $hndl or die $!;
+
+Explicit handles must be removed from the argument list before
+formatting. A newline-appending wrapper must route both its text and
+its newline to the same handle.
+
+C<E>, C<e4>, C<e5>, C<e8>, C<e9>, and C<eN> remain the STDERR family;
+they currently have no equivalent explicit-handle dispatch. C<F>,
+C<s4>, and C<s5> remain string functions and do not accept an output
+handle. An integer Unix file descriptor or a string handle name is not
+the documented optional-handle argument.
+
+Zsh uses its native redirection syntax for equivalent routing; a Perl
+handle object has no direct CLI equivalent.
+
+  O  'text'            >output.txt
+  o5 '%s:%04d' item 8 >>output.txt
+
+=head2 Return values and errors
+
+The intended Perl output contract is true on success and false on
+failure, without requiring exact numeric C<1> or C<0>. Successful empty
+output is intended to be a successful no-op. Zsh conventionally reports
+success with status zero and failure with a nonzero status.
+
+Error propagation is not yet uniform. Several Perl wrappers currently
+return C<1> unconditionally after delegating, and C<e8()> with no
+arguments currently returns an undefined value. Default-stream duplicate
+open or close failures can throw an exception. Zsh's newline-appending
+functions currently return zero unconditionally. Therefore, a comprehensive
+failure-status promise would be premature.
+
+The eventual usage is:
+
+  O($hndl, $text) or die "Output failed: $!";
+
+That example will become dependable once the delegated write result is
+preserved throughout the wrapper chain. Callers must also check their
+own handle-closing errors; buffered writes can fail later.
+
+=head2 Consistency testing
+
+F<tst/00a8-04OPENF.t> uses C<Test::More> and shared, hand-written fixtures
+to compare the Perl routines with the real Zsh declarations read from
+the repository's F<.zshenv>. It does not source the full personal shell
+configuration or read a private startup file.
+
+Each worker is a separate process. Its STDOUT and STDERR are captured
+independently as bytes. A control record carries Perl return values and
+caller-state checks, or Zsh's stored C<F> value, without losing trailing
+newlines. Each child has a timeout.
+
+The baseline contains 146 shared fixtures, run once per language when
+Zsh is available: 292 worker runs. Coverage includes:
+
+=over 2
+
+=item * all sixteen names and their expected destinations;
+
+=item * no arguments, empty text, concatenation, whitespace, and backslashes;
+
+=item * option-looking text, percent characters, UTF-8, and SGR bytes;
+
+=item * literal formats, formatting flags, dynamic width and precision;
+
+=item * complete repeated argument groups and exact appended newlines;
+
+=item * returned Perl strings and stored Zsh strings without stray output;
+
+=item * unchanged Perl arguments and restoration of the selected output handle.
+
+=back
+
+The test selects C<TERM=xterm-256color> for its workers; it does not need
+a real terminal emulator, display server, or attached TTY. If Zsh is
+unavailable, its worker subtests are skipped while Perl checks continue.
+Perl still needs C<Oct::a8>'s own dependencies installed.
+
+A previously verified direct invocation from the repository root is:
+
+  perl      tst/00a8-04OPENF.t
+
+The corresponding yath invocation is:
+
+  yath test tst/00a8-04OPENF.t
+
+Pip's installation provides yath at F<~/lib/perl5/bin/yath>. The test
+can also be named by absolute path from another working directory.
+Run time depends on the machine; separate worker startups make this
+a long-running test.
+
+The baseline does not yet test supplied handles, closed/read-only handles,
+failed writes, success-return values, C<NO_COLOR=1>, undefined arguments,
+or the full formatting grammar. Passing it does not certify the newer
+filehandle extension. A full OPENF run was performed to prepare this
+documentation during which everything tested so far passed.
+
+=head2 Current implementation notes for review
+
+A draft of this documentation recorded known gaps in the inspected
+source of d8VS C<QBJLCats>. I have attempted to resolve these issues
+but have decided to temporarily preserve these notes, until further
+verification can be done that they are addressed appropriately. I am
+aiming to publish a stable OPENF contract shortly.
+
+=over 2
+
+=item * Supplied-handle fall-through
+
+An in-memory probe of C<o8($hndl, 'demo')> wrote C<demo> to the supplied
+handle and C<demodemo> to STDOUT. The supplied-handle branch prints
+without returning, then assembles and prints the text again through
+the default path. C<O>, C<P>, C<o4>, C<o9>, and C<o5> can inherit this
+routing problem.
+
+I think I've fixed this from falling through anymore.
+
+=item * Failure propagation
+
+C<o5> currently disregards the formatted write's result before returning
+the newline result on its handle branch. Other output variants can
+discard a delegated failure or return success without checking it.
+The agreed true/false contract still needs failure-path tests.
+
+I have attempted to capture the formatted write's result and return
+that immediately in the event of a failure, before attempting to return
+the newline result. I have also attempted to correct other output
+variants so that delegated failures will not be discarded and they
+shouldn't return success without checking. Failure-path tests are
+probably still needed for the agreed contract.
+
+=item * Filehandle and payload boundaries
+
+The portable C<N> and C<eN> calls are newline-only. The supplied-handle
+C<N> branch currently accepts additional text, while the no-handle
+C<N> branch ignores payload arguments. Decide whether that extension
+is intended before documenting it as shared behavior.
+
+I've updated the no-handle branch to also accept additional text (in
+order to behave most similarly to Zsh's C<N> which wraps echo. Note
+that the Perl versions still join their parameters with empty strings
+while Zsh's echo joins its arguments with spaces, so keep in mind that
+discrepancy. Maybe I will later make the Perl join with spaces too for
+consistency. Either way, it's recommended that users do not rely on
+C<N> or C<eN> to print anything other than solitary newlines. They may
+be capable of printing their arguments before the newline, but it's
+preferred not to use them that way.
+
+=item * Existing documentation outside OPENF
+
+The older constructor, color, installation, history, and TODO sections
+below were retained from the extracted POD. Their presence is not
+fresh verification of their examples or installation instructions.
+
+Agreed. The older documentation below is quite old and out-of-date in
+many places. It will need some serious attention ahead too.
+
+=back
 
 =head1 USAGE
 
@@ -4389,6 +4763,8 @@ a8 object method which traverses back through the components to reconstruct the 
 
 =head2 bfr8c()
 
+Documentation for C<bfr8c()> remains to be written.
+
 =head1 CHANGES
 
 Revision history for Perl extension Oct::a8:
@@ -4415,7 +4791,7 @@ Revision history for Perl extension Oct::a8:
 
 From the command shell, please run:
 
-  `perl -MCPAN -e "install Oct"` # Note: This command won't work yet since Oct is only released on GitHub so far, but should be on CPAN eventually.
+  `perl -MCPAN -e "install Oct"` # Note: This command won't work yet since Oct is only released on GitHub so far, but may arrive on CPAN eventually.
 
 or uncompress the package and run the standard:
 
@@ -4425,7 +4801,7 @@ or uncompress the package and run the standard:
 
 Most source code should be Free! Code I have lawful authority over is and shall be!
 
-CopyRight: (c) 2014-2025, Pip Stuart.
+CopyRight: (c) 2014-2027, Pip Stuart.
 
 CopyLeft : This software is licensed under the GNU General Public License
   (version 3 or l8r). Please consult L<HTTPS://GNU.Org/licenses/gpl-3.0.txt>
@@ -4435,6 +4811,6 @@ CopyLeft : This software is licensed under the GNU General Public License
 
 =head1 AUTHOR
 
-PipStuart <Pip@CPAN.Org>
+PipStuart <PipStuart@GMail.Com>
 
 =cut

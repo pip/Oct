@@ -279,13 +279,14 @@ sub bak{#H5JM2bMF:`bak`l8st major upd8; 267KBPZA:auto-backup a file into './.bak
     if(!-r $srcf && -r $ercl && open(ERCL, '<', $ercl)) { chomp($srcf = <ERCL>); close(ERCL); }
     if(!-r $srcf && -r $ercg && open(ERCG, '<', $ercg)) { chomp($srcf = <ERCG>); close(ERCG); }
     die "!*EROR*! Please pass bak a filename to backup!\n" unless(-r $srcf);
-    unless(-d '.bak') { mkdir('.bak') || die  "!*EROR*! Couldn't create '.bak' directory!\n"; }
-    unless(-w '.bak') {                  die  "!*EROR*! Cannot write to '.bak' directory!\n"; }
-    while ( $srcf   ) {
+    my $srcp=$srcf;if($srcp =~ /\//){$srcp =~ s|^(.*)/.*$|$1|;$srcp .= "/.bak";}else{$srcp=".bak";} # don't just mkdir .bak in CurWD,mk srcpath wi .bak there;
+    unless(-d $srcp) { mkdir($srcp) || die  "!*EROR*! Couldn't create '$srcp' directory!\n"; }
+    unless(-w $srcp) {                 die  "!*EROR*! Cannot write to '$srcp' directory!\n"; }
+    while ( $srcf  ) {
       if(-f $srcf && -r $srcf) { $dstf = $srcf; $extn = '';
         if($dstf =~ s/^(.+)(\..{1,5})$/$1/) { $extn  = $2;   # strip file extension !*Note*! Are there any extensions >5 chars worth supporting? Not so far.
           $extn  = ".tar" . $extn if($dstf =~ s/^\.tar$//);} # special-case to put -d8 before .tar.(gz|bz2|.*) also
-        if($dstf =~ /\//) { $dstf =~ s/(.*)\//$1\/.bak\//; } else { $dstf =~ s/^/.bak\//; }
+        if($dstf =~ /\//) { $dstf =~ s|(.*)/|$1/.bak/|; } else { $dstf =~ s|^|.bak/|; }
         unless($osty eq 'good') { $srcf =~ s/\//\\/g; $dstf =~ s/\//\\/g; } # kaka dir-separators?
         @tsts = reverse(sort(glob('"' . $dstf . "-????????" . $extn . '"'))); $pass = 1; # probably eventually better to employ d8-specific sorting
         if(@tsts) { @tsts = @tsts[0..7] if(@tsts > 8); # test last 8 backups for differences before proceeding (originally was just 3)

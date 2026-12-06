@@ -38,7 +38,7 @@ se   nocp                     " nocompatible    - add  Vim NhancmNtz without str
 se    enc=utf-8               "     encoding    - was already loading utf-8 from current $LANG locale, && might need termencoding also if they diverge
 ""se fenc=utf-8               " fileencoding    - might needed this if ever trying LightLine + ALE with special chars from HTTPS://StaticO.GitHub.IO/vim3.html
 let  g:VERSION='0.000001'     " was just 0.0 B4, but now trying to extend sOfR MpT vers wi millionthz, not milli- but micro-? 4 majr.minr.rles spliting l8r;
-let     g:d8VS='QBDLBiRO'     " d8VersionString - l8st significant upd8 to whole file was then; nOte:whN Using ampersand B4 var nAm,it rEferz 2 nAmd optn nstd;
+let     g:d8VS='QC6L3NCt'     " d8VersionString - l8st significant upd8 to whole file was then; nOte:whN Using ampersand B4 var nAm,it rEferz 2 nAmd optn nstd;
 let     g:vid8=system('d8')   " VimInit d8      - save d8 when this Vim session first stRtz up to use as dRk pRt at Nd of STatusLine just before bright upd8 d8
 let     g:tSt8=system('wr zsh')   " quik tSt of vim system call 2 C if shL is zsh && can lOad my ~/.zshenv && get my where function 2 fInd the /usr/bin/zsh ?;
 let     g:cucf=1              " CUrsorColumFlag - flag to toggle whether :se cuc should be used (since dflt of it on gets slow whN lots of syntx hili on scrn)
@@ -209,7 +209,7 @@ se   t_ci=
 "se   isk="@,48-57,_,192-255,^:"
 "se   isp="@,161-255"
 " BlO set display flags 2 Either lastline or truncate && .=",uhex" 2 shO unprintabl charz hex as <xx> nstd of Using ^C && ~C (!sure wich I shud lIk betr yet?);
-"se    dy="truncate"  " set fcs fillchars l8r in SetStatusLineStyle() to chng what char (dflt:'@') is displayed by lastline or trunc8;
+"se    dy="truncate"  " set fcs fillchars l8r in SetSt8usLnStyl() to chng what char (dflt:'@') is displayed by lastline or trunc8;
 " BlO use locl English SpelCkr4ASCII,Latin1,UTF-8 encodingz, try :help spell 4detailz; setup SpelCkr lang then turn off by default;
 if   has('spell')
   setl    spell spelllang=en
@@ -225,7 +225,9 @@ en
 " nOt:cannot put dblquOt comNtz aftr mapz Bcuz itz considrd pRt of {lhs} or {rhs} but canUz q(|<DblquOt>) sinc pIp|bR stRtz new MpT cmnd th@ canBjustAcmNt thN;
 "nmap   <Leader>n     :se nu!<CR>:se rnu!<CR>
 " HTTPS://GitHub.Com/SDaschner/dotfiles/.vimrc had the following:
-let    mapleader      = "\<Space>"
+"let  mapleader     = "\<Space>"
+let   mapleader=" "
+let   maplocalleader="<BS>"
 " my Shift-Enter duzn't work! =(
 nmap     <S-Enter>  O<Esc>
 nmap     <CR>       o<Esc>
@@ -346,12 +348,14 @@ nmap   <C-f> !G perl -MText::Autoformat -E'$c=$ENV{q(COLUMNS)}//160;$c-=2;$t=joi
 "" Normal-mode Noremap C-b ('Back' PgUp) to original B Back word (as opposite of W)   " HTTP://Vim.Wikia.Com/wiki/Mapping_fast_keycodes_in_terminal_Vim 4C-S-b?
 " PC4L6Bak:nOte th@ it mIght bE betr 2 rElern <C-b> nstd of Shft-B for bak? I really don't use Dflt C-f C-b full PgDn PgUp sO bOth rEmapd. C-d C-u R betr half;
 "nn          <C-b> B  # would go back 1 punctu8d word wi Ctrl-b lIk Dflt B;
- nn <silent> <C-b> :sil if getbufinfo('%')[0].changed<CR>call SetStatusLineStyle()<CR>w!<CR>!bak '%'<CR>en<CR>
+"nn <silent> <C-b> :sil if getbufinfo('%')[0].changed<CR>call SetSt8usLnStyl()<CR>w!<CR>!bak '%'<CR>en<CR>
+" QC6L28Cb:nOte that abov Ctrl-b will only bak a fIle that has alreD been changed && mAB I don't want that check,lIk sAving a .bak fIl cp B4 duing any editz!;
+ nn <silent> <C-b>                                      :call SetSt8usLnStyl()<CR>:w!<CR>:!bak '%'<CR><CR>
 ""        B sAvz && Bakzup curNt EditFile    " above mapz fmt over Ctrl-Forward FullPageDown since I use C-d && C-u HalfPage mainly && want F to find backward
-"nn             B  :sil if getbufinfo('%')[0].changed<CR>call SetStatusLineStyle()<CR>w!<CR>!bak '%'<CR>echo 'PlEase stRt Using Ctrl-b, not Shft-B!'<CR>en<CR>B
+"nn             B  :sil if getbufinfo('%')[0].changed<CR>call SetSt8usLnStyl()<CR>w!<CR>!bak '%'<CR>echo 'PlEase stRt Using Ctrl-b, not Shft-B!'<CR>en<CR>B
 ""              U bakz && Upd8z curNt EditFile in2 local ~/(lib|bin)/ " map ovrIdz Undo all changez to line since cursor moved into it (wich I don't use much);
- nn             U  :sil if getbufinfo('%')[0].changed<CR>call SetStatusLineStyle()<CR>w!<CR>!bak '%'<CR>en<CR><BS><BS><BS>:!upd8 '%'<CR>
-"nn             U  :call SetStatusLineStyle()<CR>:w!<CR>:!bak '%'<CR><CR>:!upd8 '%'<CR>   # set shellcmdflag to '-ic' for interactive shell using aliasez;
+ nn             U  :sil if getbufinfo('%')[0].changed<CR>call SetSt8usLnStyl()<CR>w! <CR>!bak  '%'<CR>en<CR><BS><BS><BS>:!upd8 '%'<CR>
+"nn             U  :call SetSt8usLnStyl()<CR>:w!<CR>:!bak '%'<CR><CR>:!upd8 '%'<CR>   # set shellcmdflag to '-ic' for interactive shell using aliasez;
 " QAHM9Vim:trying 2 call w8 4 a half-second (31 phassez) B4 the conditional if en(dif) && CR 2 C if th@ stopz Vim from outputting ^[[I B4 :!upd8 called 2;
 " mA try :sil(ent)[!] !bak '%' 2!nEd dbl<CR> but mA nEd Ctrl-L or :redraw! 2B upd8d aftr output from silent command. rEmMber th@ <silent> can also prECd kEy;
 " NCBLENDS:rEplAcd abov old just 'map' 4 B && U wi 'nn' 4 just NormNoremap sinc I want 'vU' 2 Visualmode Uppercase, !upd8... && mAB 'vB' can VselectBackword2?;
@@ -365,27 +369,33 @@ nmap   <C-f> !G perl -MText::Autoformat -E'$c=$ENV{q(COLUMNS)}//160;$c-=2;$t=joi
 "nmap     <C-I>    :call Rot8ColorScBkWd()<CR>  # I can't get Shift-Tab or Ctrl-Shft-I to work yet, but mAB regUlR Tab Ctrl-i alreD cyclz fIl jumpz wi Ctrl-o?;
 "nmap     <C-i>    :call Rot8ColorScheme()<CR>  # Yeah, Tab is 4wRd in jump-list && Ctrl-o gOez Older; BlO dbl-mapd Shift-E && Ctrl-e 2du normal oper8nz&&cycl;
 "nn       <C-e>    :call Rot8ColorScBkWd()<CR><C-e> # rEmMbr:Dflt Ctrl-y && Ctrl-e scroll view Up && Dn lEaving cursor on sAme lIne;# rEmMbr:o Opposite v sLct;
-"nn       E        :call Rot8ColorScheme()<CR>E # I used to rot8 colors wi C-i or C-e but have decided High&&Low cursor mvmNtz R betr && HL or LH rot8z bak2B4;
- nn       H        :call Rot8ColorScBkWd()<CR>H
- nn       L        :call Rot8ColorScheme()<CR>L
-""map     E  JJj   " old map to quickly single-space dbl-spcd linez    ; If you f<char> then ; && , will repeat the find (or Til) fwd && bak on the currentline
-""map     E  A:<Esc>JJj                                                " was briefly used to join up many distinct transl8ion descriptions with their quot8ions
-""        t insertz  `d8`  curNt date-time stamp (used 2 B PipTime)    " T below was orig like f<char> (find4wrd on curline) but srchng T<char> (unTil bakwrdz)
- map      t  :call SetStatusLineStyle()<CR>i<CR><Esc>k:r!d8<CR>k$:j!<CR>gJ
-"         T  upd8s   `d8`  in 1st d8VS='EBQLN3PS' lIn (shud B sAvng ai && ic,seting thM,rEplAcing d8,thN rEstOring thM) migr8d to a function now defined below
-"map      T  :call SetStatusLineStyle()                      <CR>:0<CR>/d8VS=<CR>6lcw<CR><Esc>k:r!d8<CR>k$:j!<CR>Jx8h
-"map      T  :call SetStatusLineStyle()<CR>:se noai<CR>:se ic<CR>:0<CR>/d8VS=<CR>6lcw<CR><Esc>k:r!d8<CR>k$:j!<CR>Jx8h:se ai<CR>
-"map      T  :call SetStatusLineStyle()<CR>:if &ai<CR>let g:vcai=1<CR>el<CR>let g:vcai=0<CR>en<CR><CR>:se noai<CR>:if &ic<CR>let g:vcic=1<CR>el<CR>let g:vcic=0<CR>en<CR><CR>:se ic<CR>:if getline('.') !~ 'd8VS'<CR>kt<CR>en<CR><CR>:call setpos('.',[0,1,1,0])<CR>/d8VS=<CR>6lcw<CR><Esc>k:r!d8<CR>k$:j!<CR>Jx8h:if g:vcai<CR>se ai<CR>el<CR>se noai<CR>en<CR><CR>:if getline('.') !~ 'd8VS'<CR>echo \"'t"<CR>en<CR><CR>:if g:vcic<CR>se ic<CR>el<CR>se noic<CR>en<CR><CR>
- map      T  :keepj     call Upd8VerS()<CR>
+"nn          E     :call Rot8ColorScheme()<CR>E # I used to rot8 colors wi C-i or C-e but have decided High&&Low cursor mvmNtz R betr && HL or LH rot8z bak2B4;
+ nn          H     :call Rot8ColorScBkWd()<CR>H
+ nn          L     :call Rot8ColorScheme()<CR>L
+""map        E  JJj  " old map to quickly single-space dbl-spcd linez; If you f<char> then ; && , will repeat the find (or Til) fwd && bak on the currentline
+""map        E  A:<Esc>JJj                                             " was briefly used to join up many distinct transl8ion descriptions with their quot8ions
+""           t insrtz `d8` curNt date-time stamp (used 2 B PipTime)    " T below was orig like f<char> (find4wrd on curline) but srchng T<char> (unTil bakwrdz)
+" map        t     :se noai<CR>:call SetSt8usLnStyl()<CR>i<CR><Esc>k:r!d8<CR>k$:j!<CR>:se ai<CR>gJ
+"nmap     <C-t>    :se noai<CR>:call SetSt8usLnStyl()<CR>i<CR><Esc>k:r!d8<CR>k$:j!<CR>:se ai<CR>gJi
+nmap      <C-t>    :keepj call Upd8VerS()<CR>
+imap      <C-t>    <Esc>:if &ai<CR>let g:ai=1<CR>se noai<CR>el<CR>let g:ai=0<CR>en<CR>:call SetSt8usLnStyl()<CR>a<CR><Esc>k:r!d8<CR>k$:j!<CR>:if g:ai<CR>se ai<CR>en<CR>gJa
+" QBILCiCt:abov @Mpt2 setup insert-mode Ctrl-t 2 inline a d8-stamp instead of tab-indenting line right by 1 shiftwidth && nOte th@ normal-mOd C-t duz tagjump?;
+" QC6L24Ct:abov d8-tIme insert mappingz shud all just test if alreD in &ai (AutoIndent) mOde 2 Only unset && rEstore whN nEded && just lEave off if alreD off!;
+" QC6L2aCt:consider restoring original t && T maps to 4wrd && bkwrd unTil nXt char (lIk f && F<char>-1) && just Uz nrml C-t 4 T Upd8VerS && insrt C-t 4 old t?;
+"            T  upd8s `d8` in 1st d8VS='EBQLN3PS' lIn (shud B sAvng ai && ic,seting thM,rEplAcing d8,thN rEstOring thM) migr8d to a function now defined below;
+"map         T  :call SetSt8usLnStyl()                      <CR>:0<CR>/d8VS=<CR>6lcw<CR><Esc>k:r!d8<CR>k$:j!<CR>Jx8h
+"map         T  :call SetSt8usLnStyl()<CR>:se noai<CR>:se ic<CR>:0<CR>/d8VS=<CR>6lcw<CR><Esc>k:r!d8<CR>k$:j!<CR>Jx8h:se ai<CR>
+"map         T  :call SetSt8usLnStyl()<CR>:if &ai<CR>let g:vcai=1<CR>el<CR>let g:vcai=0<CR>en<CR><CR>:se noai<CR>:if &ic<CR>let g:vcic=1<CR>el<CR>let g:vcic=0<CR>en<CR><CR>:se ic<CR>:if getline('.') !~ 'd8VS'<CR>kt<CR>en<CR><CR>:call setpos('.',[0,1,1,0])<CR>/d8VS=<CR>6lcw<CR><Esc>k:r!d8<CR>k$:j!<CR>Jx8h:if g:vcai<CR>se ai<CR>el<CR>se noai<CR>en<CR><CR>:if getline('.') !~ 'd8VS'<CR>echo \"'t"<CR>en<CR><CR>:if g:vcic<CR>se ic<CR>el<CR>se noic<CR>en<CR><CR>
+" map        T     :keepj call Upd8VerS()<CR>
 " above command mode kt should set the mark similar to normal mode mt && ':ma(rk)? t' would also work with the space between
 "       gqvKV#*\= might be unbounds (but goto, q?, visual, K?, Visual, comment #, *?, \?, =?)
 "       C-ACKOVWX might be unbounds (but screen A, break C, spellchecK below, O does some awesome back thru files jumping, Visual, W has some submenu, X?);
 "       C-t key inserts `d8g` into both XOrg Primary && Clipboard buffers (EvN thO d8g already wrapz xclip 2 set Primary selection buffer itself)
-""map  <C-t> :call SetStatusLineStyle()<CR>:       r!d8g    <CR>"+YVD
+""map  <C-t> :call SetSt8usLnStyl()<CR>:       r!d8g    <CR>"+YVD
 "       C-n should detect multi-window && du next C-w window like in vimdiff instead of just separ8 full bufferz (IDly cycl thru all wndwz of Ech bufr nXt lup)
-nmap   <C-n> :call SetStatusLineStyle()<CR>:bn       <CR>
+nmap   <C-n> :call SetSt8usLnStyl()<CR>:bn       <CR>
 ""          should proly ck winnr('$') but &stl doesn't sEm Abl2shO mor than 1    " Buffer Next above, Prev below
-nmap   <C-p> :call SetStatusLineStyle()<CR>:bp       <CR>
+nmap   <C-p> :call SetSt8usLnStyl()<CR>:bp       <CR>
 "       C-p && C-n in insert-mode bringz up && navig8z opposite directionz in match menu for pRtially typed wordz;
 "       C-i Dfalt Indent<Tab> was togl IgnoreCase but sAmazTab,C-h DfaltBackSpace<BS> rathr togl HighLightSearch,C-l Dfalt refresh screen still done after togl
 ""map  <C-i>                               :se    ic!<CR> " C-i && C-m indistnct frm Tab&&CR but C-h&&BkSpc work sepR8ly in Normal mode (but not Insert)
@@ -406,7 +416,7 @@ nmap   <C-k> :r!d8<CR>A:HTTPS://YouTu.be/ "" # P2P:0Fs0 of ;<Esc>19<Left>"+pf"a
 " I88M6crm:ftst had 2 old notes of C-k being Vertical-Tab so apparently a somewhat weird, inconsistent, usually remappable, possibly potent, etc. capability;
 "map   <C-m>                               :if &mouse != 'a'<CR>se mouse=a<CR>el<CR>se mouse= <CR>en<CR><CR>
 " above toglz List (show \t&&\n,keep stndRd scrn redraw wi nnoremap),checK spelling,C-m Dfalt <CR> tried togl mouse but probz ensue when shelling out
-""map <S-F12> :call SetStatusLineStyle()<CR>:if &mouse != 'a'<CR>se mouse=a<CR>el<CR>se mouse= <CR>en<CR><CR> " MyUbuntu trapz S-F12 4 VolumeUp B4 vim getzit
+""map <S-F12> :call SetSt8usLnStyl()<CR>:if &mouse != 'a'<CR>se mouse=a<CR>el<CR>se mouse= <CR>en<CR><CR> " MyUbuntu trapz S-F12 4 VolumeUp B4 vim getzit
 "map   <F12>                               :se paste!<CR>
 ""mapng MiddleMouse only works if mouse=a so that vim's mapping is applied instead of wichever of XOrg,FluxBox,or GPM; can just C-S-v in nrml mOd 4 "+p
 ""map  <MiddleMouse>                       :se paste <CR>"*p:se nopaste<CR>
@@ -567,7 +577,7 @@ fu!        Rot8ColorScheme()
     colo                        df
   en
   se           bg=dark
-  call SetStatusLineStyle() | redraw | ec 'colo ' g:colors_name
+  call SetSt8usLnStyl() | redraw | ec 'colo ' g:colors_name
 endf
 fu!        Rot8ColorScBkWd() " mAB wud B betr 2 put all colr skEmz I want 2 rOt8 thru in2 an @array-list && index thM wi pRamz 4wRdz||bakwRdz nstdof by nAm?
   if exists("g:colors_name") " Bcuz thEz funcz nEd 2 B kept in sync 4 wutevr rOt8ionz I DcId 2 kEp in, wich iz hassle;
@@ -617,7 +627,7 @@ fu!        Rot8ColorScBkWd() " mAB wud B betr 2 put all colr skEmz I want 2 rOt8
     colo                        df
   en
   se           bg=dark
-  call SetStatusLineStyle() | redraw | ec 'colo ' g:colors_name
+  call SetSt8usLnStyl() | redraw | ec 'colo ' g:colors_name
 endf
 " insert-mode Ctrl-k composes tons of Unicode from digraphs, and more added here from HTTPS://VimHelp.Org/ft_raku.txt.html
 "  :dig!  showz curNtly DfInd dIgrafz wi hedrz 4 EZer fInding of spSific char, thN  :exe 'dig += ' .. 0x2A72  shud let hX;
@@ -772,7 +782,7 @@ if    has('statusline')       " custom statusline display detail: (tweakd colrz 
   " %=                                                 right-align following items
   " #%n (/ %?)                                         buffer number (over total buffers open)
   " %l/%L,%c%V                                         line number, total number of lines, and column number
-  fu!  SetStatusLineStyle() " should this not want fu! to silently force overwrite any existing for this too, 4 some reason? whN wil that EvN pOtNtially occur?
+  fu!  SetSt8usLnStyl() " should this not want fu! to silently force overwrite any existing for this too, 4 some reason? whN wil that EvN pOtNtially occur?
     hi    StatusLine             cterm=NONE                                ctermbg=DarkBlue ctermfg=White
     hi    StatusLineNC           cterm=NONE                                ctermbg=Black    ctermfg=DarkGrey
     hi    CursorLine             cterm=bold                                ctermbg=DarkBlue
@@ -826,7 +836,7 @@ if    has('statusline')       " custom statusline display detail: (tweakd colrz 
    "  ||port b8(),d8(),etc.2vim! ;) "also need2add %[-0]?($min(\.$max)?)?[fFtmMrRhHwWyYknbBoO0-9lLcvVpPa\{\}\(\)TX\<=#*] && set %< smartly2limit &stl len
    "  &&mayb hv mapd togl ky2swich btwn80col old-norml-stndrd-dflt mod&&160wydPipHiDef fanC nw slik ASCIIker mod! ;)  Adding .vcd8. abov iz2many%\d*z long!
   endf " need some way to count tix && mk sure SetSLS() does not get called too quickly or it barfs on the term
-  call SetStatusLineStyle()
+  call SetSt8usLnStyl()
   if   has('title') " Window title
     se      titlestring=%t%(\ [%R%M]%)
   en
@@ -871,7 +881,7 @@ fu!  ToglCursorLineBold()  " toggle whether CursorLine 'cul' highlighting has ct
   en
 endf
 fu!  Upd8VerS()
-  call SetStatusLineStyle()
+  call SetSt8usLnStyl()
   if &ai " no longer need to also let g:vcic since \c in regexes makes local explicit ignorecase
     let   g:vcai=1
   el

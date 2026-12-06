@@ -1,5 +1,5 @@
 # HBQLISTV:know.ls crE8d by PipStuart <Pip@CPAN.Org> to duplic8 Dr. Jordan B. Peterson's Quora.Com answer of: "40 most valuable things everyone should know";
-# $VERSION='0.000001';$d8VS='Q16LAMDA'; # While this doQmNt orign8d around (&& stil mainly intends 2 focus on) Dr. Peterson's knowledge, many others fE8ure;
+# $VERSION='0.000001';$d8VS='QBIL84AI'; # While this doQmNt orign8d around (&& stil mainly intends 2 focus on) Dr. Peterson's knowledge, many others fE8ure;
 # 2du:start chronicling Dr. Peterson's many topical videos with new section for post-title subject summaries or explor8ion;
 0)"Tell the truth."                                            K) Ask someone to do you a small favour, so that he or she can ask you to do one in the future.
 1) Do not do things that you h8.                               L)"Make friends with people who want the best for you."
@@ -1501,3 +1501,4 @@ PCOLCats:HTTPS://YouTu.be/aLixE0_-T4k "The Psychology of People Who Love Cats" #
 PCOLLAB3:HTTPS://YouTu.be/XhtTOSbyVpo "When Your Uber Passengers are Pro BeatBoxers #1" # O23:0Fm0 of Improver on totally best ever spontaneous BeatBox Trio!;
 PCOLLIDE:HTTPS://YouTu.be/TIiwSdYafgs "Things Scientists Found That Shouldn't Exist" # PCM:0CU0 of ChillDudeDarkMode on gr8 anim8d narr8ion of super-amazings;
 Q16LAMDA:HTTPS://YouTu.be/VdHR5EOZNKk "The Past, Present, and Future of Programming Languages - KevlinHenney - NDCTechTown 2025" # PCV:19p0 of NDCConferences;
+QBIL84AI:HTTPS://YouTu.be/jlqBR91AiFI "Something Strange Is Happening to Developers Who Work With AI" # QBH:0BB0 of Alex-a1crew on gr8 AdversarialCode advice;

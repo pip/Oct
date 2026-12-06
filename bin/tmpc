@@ -1,10 +1,10 @@
 #!/usr/bin/perl
 # Q5SMATCH:tmpc crE8d by PipStuart@GMail.Com 2 quikly colr-cOd tmpr8urz 4`aw`;
-use strict;use warnings;use Oct::a8;my($uc,$ul,$st)=(S(':C'),S(':U'),S(':S'));
+use strict;use warnings;use Oct::a8;my($uc,$ul,$st)=(S(':C'),S(':U'),S(':S'));my $F=S('F');
 my $t8=shift(@ARGV) //<STDIN>//'NA';my($it,$ol,$lk)=(S(':I'),S(':O'),S(':L'));my $cf='';
 if($t8=~ /^(-?)(-c)(o?lo?r)?/i){$cf='';$t8=shift(@ARGV);} # $cf was'-c'!nEded;sO MpT it;
 if($t8=~ /^(-?)(\d)(\d?)(\d?)/){ # accept up to 3 digits for imperial DgrEz F;
-  my($ns,$d1,$d2,$d3)=($1,$2,$3,$4);my $d8VS='Q5TM8NEG'; # abovR SGR @ributez;
+  my($ns,$d1,$d2,$d3)=($1,$2,$3,$4);my $d8VS='QBHLHSF9'; # abovR SGR @ributez;
   if   (defined($ns) && length($ns)){o8($cf,"$p$lk$t8$z");}  # neg8ive-sign!!;
   elsif(defined($d3) && length($d3) && # abov shud handle ultra-freezing!;
                 $d1      eq     '1'){o8($cf,"$R$lk$t8$z");}  # hot! over 100!;
